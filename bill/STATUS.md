@@ -20,7 +20,7 @@ Kinder-Modus ab 6, Einstellungen in drei Schichten, „Wohin“, Mesh, Handy (An
 
 ## Offen bei Code
 - `bill/todo/` leer (30.11.); letzter Auftrag vom 26.10., seit 23.11. keine Commits auf dem Hauptbranch.
-- Prüferkette auf dem Hauptbranch grün (zuletzt Lauf 44077549348, 17.11.).
+- Prüferkette am 30.11. rot im Bildvergleich (Lauf 46334136339, Branch `faltung-2026-11-30`, nur `bill/` geändert): 36 Szenario-Bilder weichen nur am Rand der Kontrollkästchen ab (Chrome des Runners zeichnet sie anders); Faltung nicht zusammengeführt. Zuletzt grün: Lauf 45093887742 (23.11.).
 - Tagesrätsel auf „Spiele“ erscheint beim ersten Start erst nach dem nächsten Neuzeichnen (Befund 02.11., Vorschlag in `bill/rueckmeldung/2026-11-09-faltung.md`, kein Auftrag).
 - Abnahme durch Bill für Nr. 26 und Nr. 38 bis 48 ist im Repo nicht vermerkt.
 - Große Downloads: Fortschritt und Abbruch nur je 64-MB-Teil.
