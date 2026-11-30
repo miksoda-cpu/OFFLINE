@@ -33,6 +33,12 @@ Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Bl
 
 ## Einträge
 
+### 2026-11-30 · Faltung · Bildvergleich der Szenarien gegen Referenzbilder aus einem älteren Chrome
+- Idee: Die Referenzbilder in `werkzeug/referenz/` entstehen in der CI mit dem Chrome, das der Runner gerade hat (`CHROME: google-chrome`), und gelten danach fest
+- Kill-Kriterium: Der Bildvergleich wird rot, ohne dass sich an der App etwas geändert hat
+- Ausgang: eingetreten am 30.11.: Auf dem Faltungs-Branch (nur Dateien in `bill/`) waren 36 Bilder `szenario-*` (360 und 1280, hell und dunkel) rot (Lauf 46334136339), je 74 bis 532 Pixel (unter 0,04 %). Die Abweichung liegt nur am Rand der nativen Kontrollkästchen der Checklisten (Bild `bill/rueckmeldung/bilder/2026-11-30-faltung/kontrollkaestchen-hagel-360-hell.png`); am 23.11. war derselbe App-Stand grün (Lauf 45093887742). Die Faltung wurde nicht zusammengeführt. Offen, kein Auftrag
+- Lehre: Native Formularelemente hängen am Browser des Runners, nicht an der App
+
 ### 2026-11-09 · Faltung · Start der Browser-Tests wartet auf einen Monat, den die App schon abgeräumt hat
 - Idee: `werkzeug/heute-neu.test.mjs` und `werkzeug/roman-spiele.test.mjs` warten beim Start fest auf `offline:paket:tage-2026-10`
 - Kill-Kriterium: Die Tests werden rot, ohne dass sich an der App etwas geändert hat
