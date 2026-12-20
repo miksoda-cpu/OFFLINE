@@ -10,7 +10,7 @@ Aufträge in `bill/todo/`, Rückmeldungen in `bill/rueckmeldung/`, Erledigtes in
 - **Zuletzt veröffentlicht:** Desktop 0.9.5 (19.10.2026) und die Web-Version, die den Hauptbranch selbst baut. Umfang: MVP nach Festlegung 11.10. (AT voll, DE/CH mit Notrufen; zwölf Szenarien, Grundvorsorge, Vorräte mit Einkaufsliste, Radio, Sirenen, Notrufe, Akku, Bereit, Naturheilkunde, Karte online, Impressum, Spiele nur Desktop). Unter „Bald“: Wikipedia, Wikivoyage, Offline-Karte, Lumi-Update, Tresor.
 - **Katalog:** at-basis 2026.10.19 (`app_min` 0.9.5), heilkunde-grundstock 2026.10.15, spiele-1 2026.10.07.1, Wichteln, Tagespakete bis Jänner 2027; Lumi-Pakete nur für Nutzer, die sie haben. Die Windows-Probe prüft gegen eingefrorenes 0.8.0 / at-basis 2026.10.16.
 - **Läuft:** Rust-Kern, Signatur, Delta-Updates, kiwix-serve, Store-Build ohne Updater und internen Kanal.
-- **Vorrat Tagespakete:** bis 31.01.2027, am 19.12. noch 43 Tage (unter 45). Februar 2027 spätestens am 01.01.2027 im Katalog.
+- **Vorrat Tagespakete:** bis 31.01.2027, am 20.12. noch 42 Tage (unter 45). Februar 2027 spätestens am 01.01.2027 im Katalog.
 - **Prüferkette:** Hauptbranch grün (Lauf 47729285952, 07.12.). Referenzbilder `szenario-*` seit 30.11. mit dem neuen Chrome des Runners (87cee3a).
 
 ## Im Repo, nicht veröffentlicht
@@ -21,7 +21,7 @@ Kinder-Modus ab 6, Einstellungen in drei Schichten, „Wohin“, Mesh, Handy (An
 
 ## Offen bei Code
 - `bill/todo/` leer (14.12.); letzter Auftrag vom 26.10.
-- Tagespaket Februar 2027: Vorschlag (vier Werke, 28 Rätsel) in `bill/rueckmeldung/2026-12-18-vorrat-februar.md`, am 19.12. erneut gemeldet (`2026-12-19-vorrat.md`), wartet auf Auftrag.
+- Tagespaket Februar 2027: Vorschlag (vier Werke, 28 Rätsel) in `bill/rueckmeldung/2026-12-18-vorrat-februar.md`, am 19.12. und 20.12. erneut gemeldet (`2026-12-20-vorrat.md`), wartet auf Auftrag.
 - Tagesrätsel auf „Spiele“ erscheint beim ersten Start erst nach dem nächsten Neuzeichnen (Befund 02.11., Vorschlag in `bill/rueckmeldung/2026-11-09-faltung.md`, kein Auftrag).
 - Abnahme durch Bill für Nr. 26 und Nr. 38 bis 48 ist im Repo nicht vermerkt.
 - Große Downloads: Fortschritt und Abbruch nur je 64-MB-Teil.
@@ -31,7 +31,7 @@ Kinder-Modus ab 6, Einstellungen in drei Schichten, „Wohin“, Mesh, Handy (An
 - Parkmodus im Postfach (Stop-Hook) weckt die Session nicht verlässlich (Ursache offen).
 
 ## Offen bei Mik
-- **Tagespaket Februar 2027:** spätestens am 01.01.2027 im Katalog, am 19.12. noch 13 Tage; Auftrag an Code und Katalog-Lauf nur mit Miks Freigabe.
+- **Tagespaket Februar 2027:** spätestens am 01.01.2027 im Katalog, am 20.12. noch 12 Tage; Auftrag an Code und Katalog-Lauf nur mit Miks Freigabe.
 - **Release 0.9.6:** Entwurf auf GitHub veröffentlichen (nur mit Miks Freigabe); ob der Rundgang nach Festlegung 30.09. dafür gelaufen ist, ist im Repo nicht vermerkt.
 - **Startreife:** D-U-N-S-Nummer für die digitalworld Academy OG, dann Apple Developer Program (danach die fünf Apple-Secrets) und Google Play als Firma, Azure Artifact Signing für Windows; Auftragsverarbeitung mit Hetzner im diwo-Konto. Liste: `bill/rueckmeldung/2026-10-07-startreife.md`.
 - **Anker:** 42 MVP-Bildschirme bewerten, dazu der Bildsatz aus Nr. 21 (`bill/rueckmeldung/bilder/2026-10-anker-mvp/`); erst danach gelten die Referenzbilder als abgenommen.
