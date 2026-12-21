@@ -6,7 +6,7 @@ Nur Ansätze, keine unveröffentlichten Inhalte (Regel Nr. 13, `docs/INTERN.md`)
 
 ## Lehren
 
-Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Block gehört zur Startlektüre; die Einträge darunter werden gezielt aufgeschlagen, wenn ein Ansatz wiederkommt. Stand: Faltung 14.12.2026.
+Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Block gehört zur Startlektüre; die Einträge darunter werden gezielt aufgeschlagen, wenn ein Ansatz wiederkommt. Stand: Faltung 21.12.2026.
 
 - Jede Arbeit auf eigenem Branch, zusammenführen erst nach grüner Prüferkette (0.2.1, Festlegung 30.09.).
 - Klartext: neue Klartext-Pfade auch in `.git/info/exclude`; vor jedem Commit `git status` lesen statt `git add -A` (Nr. 37, Vorfall 0759dc6).
@@ -16,7 +16,7 @@ Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Bl
 - Signiertes im Repo braucht `-text` in `.gitattributes`; Update-Tests gegen den öffentlichen Katalog wackelten, ein eingefrorener Katalog nicht (Nr. 22, 25).
 - Browser-Tests setzen Werte für eine neue Seite im neuen Dokument, nicht vor dem Neuladen; neue Knöpfe in festen Leisten mit negativem Rand: Höhe der Leiste vor dem Bildvergleich gemessen (Nr. 30).
 - Ein Browser-Test mit fest eingetragenem Monat (`tage-2026-10`) war ab 08.11. auf jedem Branch rot; grün mit dem Monat des laufenden Tages bzw. fester Uhr (Fix 14.11.).
-- Code baute nur, was im Auftragsordner oder im Postfach stand (Nr. 29).
+- Code baute nur, was im Auftragsordner oder im Postfach stand (Nr. 29); ohne Auftrag blieb es beim Vorrat-Vorschlag (18. bis 21.12.).
 - Ankündigungen leben in der App (`web/bald.js`), nicht im Katalog (Nr. 24).
 - Fremde Programmteile gehören in die App, nicht ins Netz; Verbindungen vor dem Store-Build gegen die Datenschutz-Angaben geprüft (0.7.2).
 - Ein Auftrags-Branch, der lange liegt, verlor den fast-forward, sobald der Hauptbranch weiterlief (Nr. 48, 14.11.; Faltung 30.11. als `faltung-2026-11-30-neu`).
