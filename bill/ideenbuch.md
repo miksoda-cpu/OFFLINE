@@ -37,7 +37,7 @@ Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Bl
 ### 2026-12-22 · Vorrat-Meldung · Neustart des abgebrochenen macOS-Jobs
 - Idee: „App-Berechtigungen (macos-latest)“, abgebrochen ohne einen Schritt, einmal über `rerun-failed-jobs` neu starten
 - Kill-Kriterium: der Job bekommt wieder keinen Runner
-- Ausgang: verworfen, auch der Neustart blieb 15 Minuten in der Warteschlange und wurde abgebrochen (Lauf 50943968493); Branch `vorrat-2026-12-22` nicht zusammengeführt
+- Ausgang: verworfen, auch der Neustart blieb 15 Minuten in der Warteschlange und wurde abgebrochen (Lauf 50943968493); erst der Lauf zum nächsten Push (50948865005) bekam einen Runner und war grün
 - Lehre: noch keine
 
 ### 2026-11-30 · Faltung · Bildvergleich der Szenarien gegen Referenzbilder aus einem älteren Chrome
