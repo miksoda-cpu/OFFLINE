@@ -34,6 +34,12 @@ Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Bl
 
 ## Einträge
 
+### 2026-12-24 · Vorrat-Meldung · macOS-Job ohne Runner, neuer Lauf über den Folge-Commit
+- Idee: Statt `rerun-failed-jobs` (am 22.12. ohne Erfolg) den Folge-Commit mit dem CI-Link pushen, der einen eigenen Lauf auslöst
+- Kill-Kriterium: auch der neue Lauf bekommt für macOS keinen Runner
+- Ausgang: offen; Lauf 51481791729 auf 1890aa4: sechs Jobs grün, „App-Berechtigungen (macos-latest)“ 15 Minuten in der Warteschlange, abgebrochen ohne Schritt
+- Lehre: noch keine
+
 ### 2026-12-22 · Vorrat-Meldung · Neustart des abgebrochenen macOS-Jobs
 - Idee: „App-Berechtigungen (macos-latest)“, abgebrochen ohne einen Schritt, einmal über `rerun-failed-jobs` neu starten
 - Kill-Kriterium: der Job bekommt wieder keinen Runner
