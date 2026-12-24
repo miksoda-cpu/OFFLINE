@@ -11,7 +11,7 @@ Aufträge in `bill/todo/`, Rückmeldungen in `bill/rueckmeldung/`, Erledigtes in
 - **Katalog:** at-basis 2026.10.19 (`app_min` 0.9.5), heilkunde-grundstock 2026.10.15, spiele-1 2026.10.07.1, Wichteln, Tagespakete `tage-2026-10` bis `tage-2027-01`; Lumi-Pakete nur für Nutzer, die sie haben. Die Windows-Probe prüft gegen eingefrorenes 0.8.0 / at-basis 2026.10.16.
 - **Läuft:** Rust-Kern, Signatur, Delta-Updates, kiwix-serve, Store-Build ohne Updater und internen Kanal.
 - **Vorrat Tagespakete:** bis 31.01.2027, am 24.12. noch 38 Tage (unter 45 seit 18.12.). Februar 2027 spätestens am 01.01.2027 im Katalog.
-- **Prüferkette:** Hauptbranch grün (Lauf 50708090581, 21.12.); am 22.12. bekam der macOS-Job zweimal keinen Runner (Lauf 50943968493), danach grün. Referenzbilder `szenario-*` seit 30.11. mit dem neuen Chrome des Runners (87cee3a).
+- **Prüferkette:** Hauptbranch grün (Lauf 50708090581, 21.12.); am 22.12. und 24.12. bekam der macOS-Job keinen Runner (Läufe 50943968493, 51481791729), der Lauf zum nächsten Push war jeweils grün. Referenzbilder `szenario-*` seit 30.11. mit dem neuen Chrome des Runners (87cee3a).
 
 ## Im Repo, nicht veröffentlicht
 Skin Flechte und die internen Pakete `naturheilkunde`, `naturheilkunde-bilder` liegen nur verschlüsselt im Repo (`"freigegeben": false`, `docs/INTERN.md`). Die Klartext-Wache läuft vor Commit und Push, auch für Klartext zu verschlüsselten Dateien anderer Branches.
