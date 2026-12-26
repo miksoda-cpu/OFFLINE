@@ -10,31 +10,22 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Kandidaten messen
+      - name: Aufbau ansehen
         run: |
-          mkdir -p aus
           cat > /tmp/info.mjs <<'JS'
           const UA = { "User-Agent": "OFFLINE-App (github.com/miksoda-cpu/OFFLINE; Redaktion Tagesseite)" };
           const api = async (q) => (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).json();
-          for (const t of ["Der arme Spielmann", "Das Haidedorf", "Der Condor"]) {
+          for (const t of ["Der Sandmann", "Geschichte vom braven Kasperl und dem schönen Annerl", "Das Haidedorf", "Die schwarze Spinne"]) {
             const r = await api(`action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(t)}`);
-            console.log(`### ${t}\n` + (r.query.pages[0].revisions?.[0].slots.main.content ?? "fehlt").slice(0, 1500));
-          }
-          for (const p of ["Bunte Steine", "Studien", "Der arme Spielmann", "Erzählungen", "Die Leute von Seldwyla", "Novellen"]) {
-            const r = await api(`action=query&list=prefixsearch&pslimit=40&pssearch=${encodeURIComponent(p)}`);
-            console.log(`### Präfix ${p}: ` + r.query.prefixsearch.map((x) => x.title).join(" | "));
+            console.log(`### WIKITEXT ${t}\n` + r.query.pages[0].revisions[0].slots.main.content.slice(0, 2500));
+            const h = (await api(`action=parse&page=${encodeURIComponent(t)}&prop=text&disableeditsection=1`)).parse.text;
+            const i = h.search(/<p>/);
+            console.log(`### HTML ${t} (Länge ${h.length}, erstes <p> bei ${i}, tables ${(h.match(/<table/g)||[]).length})\n` + h.slice(0, 2500) + "\n...\n" + h.slice(Math.max(0,i-300), i + 800));
           }
           JS
           node /tmp/info.mjs > info.txt 2>&1 || true
-          for t in "Der Sandmann" "Ignaz Denner" "Das öde Haus" "Das Gelübde" "Das steinerne Herz" "Das Majorat" "Die Jesuiterkirche in G." "Das Sanctus" "Geschichte vom braven Kasperl und dem schönen Annerl"; do
-            f="aus/$(echo "$t" | tr -c 'A-Za-z0-9' '_').json"
-            node werkzeug/wikisource-holen.mjs "$t" "-" "$f" 2>&1 | grep -v "^$\|Node.js" | tail -1 >> holen.txt || true
-          done
-          cat holen.txt
       - uses: actions/upload-artifact@v4
         with:
           name: holen
           path: |
             info.txt
-            holen.txt
-            aus/
