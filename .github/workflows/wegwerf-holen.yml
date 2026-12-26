@@ -10,35 +10,31 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Autorenseiten durchsuchen
+      - name: Kandidaten messen
         run: |
           mkdir -p aus
-          cat > /tmp/suche.mjs <<'JS'
+          cat > /tmp/info.mjs <<'JS'
           const UA = { "User-Agent": "OFFLINE-App (github.com/miksoda-cpu/OFFLINE; Redaktion Tagesseite)" };
-          async function api(q) { for (let v = 1; ; v++) { const t = await (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).text(); try { return JSON.parse(t); } catch { if (v > 5) throw new Error(t.slice(0, 80)); await new Promise((r) => setTimeout(r, 20000)); } } }
-          const fa = (t, k) => (t.match(new RegExp(`\\|\\s*${k}\\s*=([^\\n|}]*)`)) || [])[1]?.trim() ?? "";
-          for (const autor of process.argv.slice(2)) {
-            const l = await api(`action=query&prop=links&plnamespace=0&pllimit=max&titles=${encodeURIComponent(autor)}&redirects=1`);
-            const titel = (l.query.pages[0].links || []).map((x) => x.title);
-            console.log(`### ${autor}: ${titel.length} Links`);
-            for (let i = 0; i < titel.length; i += 40) {
-              const r = await api(`action=query&prop=revisions&rvprop=content|size&rvslots=main&titles=${encodeURIComponent(titel.slice(i, i + 40).join("|"))}&redirects=1`);
-              for (const p of r.query.pages) {
-                if (p.missing || !p.revisions) continue;
-                const w = p.revisions[0].slots.main.content;
-                const st = (fa(w, "BEARBEITUNGSSTAND") || fa(w, "STATUS")).toLowerCase();
-                const n = (w.match(/\[\[\.?\/[^\]]+\]\]|\[\[[^\]|]*\/[^\]|]*/g) || []).length;
-                console.log(`  ${String(p.revisions[0].size).padStart(7)} ${st.padEnd(14)} unter=${String(n).padStart(3)} ${p.title}`);
-              }
-            }
+          const api = async (q) => (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).json();
+          for (const t of ["Der arme Spielmann", "Das Haidedorf", "Der Condor"]) {
+            const r = await api(`action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(t)}`);
+            console.log(`### ${t}\n` + (r.query.pages[0].revisions?.[0].slots.main.content ?? "fehlt").slice(0, 1500));
+          }
+          for (const p of ["Bunte Steine", "Studien", "Der arme Spielmann", "Erzählungen", "Die Leute von Seldwyla", "Novellen"]) {
+            const r = await api(`action=query&list=prefixsearch&pslimit=40&pssearch=${encodeURIComponent(p)}`);
+            console.log(`### Präfix ${p}: ` + r.query.prefixsearch.map((x) => x.title).join(" | "));
           }
           JS
-          node /tmp/suche.mjs "Adalbert Stifter" "Franz Grillparzer" "E. T. A. Hoffmann" "Gottfried Keller" "Heinrich von Kleist" "Conrad Ferdinand Meyer" "Marie von Ebner-Eschenbach" "Ferdinand von Saar" "Wilhelm Raabe" "Peter Rosegger" "Ludwig Tieck" "Theodor Storm" "Wilhelm Hauff" "Annette von Droste-Hülshoff" "Clemens Brentano" "Achim von Arnim" "Friedrich de la Motte Fouqué" "Charles Sealsfield" "Johann Nestroy" > suche.txt
-          grep -E "###|fertig" suche.txt | awk '/###/ || $1 > 30000' > kandidaten.txt
-          cat kandidaten.txt
+          node /tmp/info.mjs > info.txt 2>&1 || true
+          for t in "Der Sandmann" "Ignaz Denner" "Das öde Haus" "Das Gelübde" "Das steinerne Herz" "Das Majorat" "Die Jesuiterkirche in G." "Das Sanctus" "Geschichte vom braven Kasperl und dem schönen Annerl"; do
+            f="aus/$(echo "$t" | tr -c 'A-Za-z0-9' '_').json"
+            node werkzeug/wikisource-holen.mjs "$t" "-" "$f" 2>&1 | grep -v "^$\|Node.js" | tail -1 >> holen.txt || true
+          done
+          cat holen.txt
       - uses: actions/upload-artifact@v4
         with:
           name: holen
           path: |
-            suche.txt
-            kandidaten.txt
+            info.txt
+            holen.txt
+            aus/
