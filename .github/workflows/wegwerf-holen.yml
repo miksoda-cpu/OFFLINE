@@ -1,0 +1,39 @@
+# Wegwerf (26.12.2026): Wikisource ist aus der Code-Umgebung nicht erreichbar. Sucht die Februar-Werke und holt sie.
+name: Wegwerf Wikisource holen
+on:
+  push:
+    branches: [wegwerf-holen-2027-02]
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Suchen
+        run: |
+          cat > /tmp/suche.mjs <<'JS'
+          const UA = { "User-Agent": "OFFLINE-App (github.com/miksoda-cpu/OFFLINE; Redaktion Tagesseite)" };
+          const api = async (q) => (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).json();
+          for (const s of process.argv.slice(2)) {
+            const r = await api(`action=query&list=search&srlimit=12&srnamespace=0&srsearch=${encodeURIComponent(s)}`);
+            console.log(`### ${s}`); for (const x of r.query.search) console.log(`  ${x.title}`);
+            const p = await api(`action=query&list=prefixsearch&pslimit=15&pssearch=${encodeURIComponent(s.split(" ")[0])}`);
+            for (const x of p.query.prefixsearch) console.log(`  [prefix] ${x.title}`);
+          }
+          JS
+          node /tmp/suche.mjs "Bergkristall Stifter" "Der arme Spielmann" "Das Fräulein von Scuderi" "Romeo und Julia auf dem Dorfe" "Die Marquise von O" "Der Schuß von der Kanzel" | tee suche.txt
+      - name: Holen (Versuch)
+        run: |
+          mkdir -p aus
+          for t in "Bergkristall" "Bunte Steine/Bergkristall" "Der arme Spielmann" "Das Fräulein von Scuderi" "Romeo und Julia auf dem Dorfe" "Die Marquise von O…" "Die Marquise von O...." "Der Schuß von der Kanzel"; do
+            f="aus/$(echo "$t" | tr -c 'A-Za-z0-9' '_').json"
+            node werkzeug/wikisource-holen.mjs "$t" "-" "$f" 2>&1 | tail -2 | tee -a holen.txt || true
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holen
+          path: |
+            suche.txt
+            holen.txt
+            aus/
