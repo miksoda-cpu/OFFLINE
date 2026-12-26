@@ -10,52 +10,27 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Novellen suchen und messen
+      - name: Kategorie Novelle messen
         run: |
           mkdir -p aus
           cat > /tmp/kat.mjs <<'JS'
           const UA = { "User-Agent": "OFFLINE-App (github.com/miksoda-cpu/OFFLINE; Redaktion Tagesseite)" };
-          async function api(q) { for (let v = 1; ; v++) { const t = await (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).text(); try { return JSON.parse(t); } catch { if (v > 5) throw new Error(t.slice(0, 80)); await new Promise((r) => setTimeout(r, 20000)); } } }
-          const fa = (t, k) => (t.match(new RegExp(`\\|\\s*${k}\\s*=([^\\n]*)`)) || [])[1]?.trim() ?? "";
-          const seen = new Set(), out = [];
-          for (const kat of ["Kategorie:Novelle", "Kategorie:Erzählung", "Kategorie:Märchen", "Kategorie:Sage"]) {
-            let cont = "";
-            for (let n = 0; n < 12; n++) {
-              const r = await api(`action=query&list=categorymembers&cmtitle=${encodeURIComponent(kat)}&cmnamespace=0&cmlimit=500${cont}`);
-              if (!r.query) break;
-              for (const m of r.query.categorymembers) seen.add(m.title);
-              if (!r.continue) break; cont = `&cmcontinue=${encodeURIComponent(r.continue.cmcontinue)}`;
-            }
-            console.error(kat, seen.size);
-          }
-          const titel = [...seen];
-          for (let i = 0; i < titel.length; i += 50) {
-            const r = await api(`action=query&prop=revisions&rvprop=size&titles=${encodeURIComponent(titel.slice(i, i + 50).join("|"))}`);
-            for (const p of r.query.pages) if (p.revisions && p.revisions[0].size > 60000 && p.revisions[0].size < 220000) out.push(p.title);
-          }
-          for (let i = 0; i < out.length; i += 40) {
-            const r = await api(`action=query&prop=revisions&rvprop=content|size&rvslots=main&titles=${encodeURIComponent(out.slice(i, i + 40).join("|"))}`);
-            for (const p of r.query.pages) {
-              const w = p.revisions[0].slots.main.content;
-              if (fa(w, "BEARBEITUNGSSTAND").toLowerCase().replace(/\}\}.*$/, "").trim() !== "fertig") continue;
-              const jahr = parseInt(fa(w, "ERSCHEINUNGSJAHR")) || 0;
-              if (jahr && jahr > 1910) continue;
-              const tab = /^\{\|/m.test(w);
-              console.log([p.revisions[0].size, jahr, tab ? "TABELLE" : "-", fa(w, "AUTOR").replace(/\[\[|\]\]/g, "").split("|")[0], p.title].join("\t"));
-            }
-          }
+          const api = async (q) => (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).json();
+          const r = await api(`action=query&list=categorymembers&cmtitle=Kategorie:Novelle&cmnamespace=0&cmlimit=500`);
+          for (const m of r.query.categorymembers) console.log(m.title);
           JS
-          node /tmp/kat.mjs > liste.tsv
-          sort -t$'\t' -k4 liste.tsv | head -400
-          grep -v TABELLE liste.tsv | cut -f5 | head -60 | while read -r t; do
+          node /tmp/kat.mjs > titel.txt
+          wc -l titel.txt
+          while read -r t; do
             f="aus/$(echo "$t" | tr -c 'A-Za-z0-9' '_' | cut -c1-60).json"
-            node werkzeug/wikisource-holen.mjs "$t" "-" "$f" 2>&1 | grep -v "^$\|Node.js" | tail -1 >> holen.txt || true
-          done
-          cat holen.txt
+            node werkzeug/wikisource-holen.mjs "$t" "-" "$f" > /tmp/o 2>&1 && tail -1 /tmp/o >> holen.txt || echo "$t: FEHLER $(grep -m1 Error /tmp/o | cut -c1-120)" >> holen.txt
+          done < titel.txt
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("aus")){const d=JSON.parse(fs.readFileSync("aus/"+f));console.log([d.woerter,d.quelle.jahr,d.autor,d.werk,d.quelle.herkunft].join("\t"))}' | sort -n > messung.tsv
+          cat messung.tsv
       - uses: actions/upload-artifact@v4
         with:
           name: holen
           path: |
-            liste.tsv
+            titel.txt
             holen.txt
-            aus/
+            messung.tsv
