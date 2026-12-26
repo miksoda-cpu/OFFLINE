@@ -10,30 +10,35 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - name: Suchen
-        run: |
-          cat > /tmp/suche.mjs <<'JS'
-          const UA = { "User-Agent": "OFFLINE-App (github.com/miksoda-cpu/OFFLINE; Redaktion Tagesseite)" };
-          const api = async (q) => (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).json();
-          for (const s of process.argv.slice(2)) {
-            const r = await api(`action=query&list=search&srlimit=12&srnamespace=0&srsearch=${encodeURIComponent(s)}`);
-            console.log(`### ${s}`); for (const x of r.query.search) console.log(`  ${x.title}`);
-            const p = await api(`action=query&list=prefixsearch&pslimit=15&pssearch=${encodeURIComponent(s.split(" ")[0])}`);
-            for (const x of p.query.prefixsearch) console.log(`  [prefix] ${x.title}`);
-          }
-          JS
-          node /tmp/suche.mjs "Bergkristall Stifter" "Der arme Spielmann" "Das Fräulein von Scuderi" "Romeo und Julia auf dem Dorfe" "Die Marquise von O" "Der Schuß von der Kanzel" | tee suche.txt
-      - name: Holen (Versuch)
+      - name: Autorenseiten durchsuchen
         run: |
           mkdir -p aus
-          for t in "Bergkristall" "Bunte Steine/Bergkristall" "Der arme Spielmann" "Das Fräulein von Scuderi" "Romeo und Julia auf dem Dorfe" "Die Marquise von O…" "Die Marquise von O...." "Der Schuß von der Kanzel"; do
-            f="aus/$(echo "$t" | tr -c 'A-Za-z0-9' '_').json"
-            node werkzeug/wikisource-holen.mjs "$t" "-" "$f" 2>&1 | tail -2 | tee -a holen.txt || true
-          done
+          cat > /tmp/suche.mjs <<'JS'
+          const UA = { "User-Agent": "OFFLINE-App (github.com/miksoda-cpu/OFFLINE; Redaktion Tagesseite)" };
+          async function api(q) { for (let v = 1; ; v++) { const t = await (await fetch(`https://de.wikisource.org/w/api.php?${q}&format=json&formatversion=2`, { headers: UA })).text(); try { return JSON.parse(t); } catch { if (v > 5) throw new Error(t.slice(0, 80)); await new Promise((r) => setTimeout(r, 20000)); } } }
+          const fa = (t, k) => (t.match(new RegExp(`\\|\\s*${k}\\s*=([^\\n|}]*)`)) || [])[1]?.trim() ?? "";
+          for (const autor of process.argv.slice(2)) {
+            const l = await api(`action=query&prop=links&plnamespace=0&pllimit=max&titles=${encodeURIComponent(autor)}&redirects=1`);
+            const titel = (l.query.pages[0].links || []).map((x) => x.title);
+            console.log(`### ${autor}: ${titel.length} Links`);
+            for (let i = 0; i < titel.length; i += 40) {
+              const r = await api(`action=query&prop=revisions&rvprop=content|size&rvslots=main&titles=${encodeURIComponent(titel.slice(i, i + 40).join("|"))}&redirects=1`);
+              for (const p of r.query.pages) {
+                if (p.missing || !p.revisions) continue;
+                const w = p.revisions[0].slots.main.content;
+                const st = (fa(w, "BEARBEITUNGSSTAND") || fa(w, "STATUS")).toLowerCase();
+                const n = (w.match(/\[\[\.?\/[^\]]+\]\]|\[\[[^\]|]*\/[^\]|]*/g) || []).length;
+                console.log(`  ${String(p.revisions[0].size).padStart(7)} ${st.padEnd(14)} unter=${String(n).padStart(3)} ${p.title}`);
+              }
+            }
+          }
+          JS
+          node /tmp/suche.mjs "Adalbert Stifter" "Franz Grillparzer" "E. T. A. Hoffmann" "Gottfried Keller" "Heinrich von Kleist" "Conrad Ferdinand Meyer" "Marie von Ebner-Eschenbach" "Ferdinand von Saar" "Wilhelm Raabe" "Peter Rosegger" "Ludwig Tieck" "Theodor Storm" "Wilhelm Hauff" "Annette von Droste-Hülshoff" "Clemens Brentano" "Achim von Arnim" "Friedrich de la Motte Fouqué" "Charles Sealsfield" "Johann Nestroy" > suche.txt
+          grep -E "###|fertig" suche.txt | awk '/###/ || $1 > 30000' > kandidaten.txt
+          cat kandidaten.txt
       - uses: actions/upload-artifact@v4
         with:
           name: holen
           path: |
             suche.txt
-            holen.txt
-            aus/
+            kandidaten.txt
