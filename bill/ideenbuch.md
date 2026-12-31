@@ -34,6 +34,11 @@ Wird bei jeder Faltung neu geschrieben, höchstens zwanzig Zeilen. Nur dieser Bl
 
 ## Einträge
 
+### 2026-12-31 · Vorrat-Meldung · macOS-Job ohne Runner, neuer Lauf über den Folge-Commit
+- Idee: wie am 24., 26. und 30.12. den Folge-Commit mit dem CI-Link pushen, der einen eigenen Lauf auslöst
+- Kill-Kriterium: auch der neue Lauf bekommt für macOS keinen Runner
+- Ausgang: Lauf 52878079622 auf ad68c97: sechs Jobs grün, „App-Berechtigungen (macos-latest)“ ohne Runner, nach 15 Minuten ohne Schritt abgebrochen; Folge-Lauf siehe Rückmeldung 31.12.
+
 ### 2026-12-30 · Vorrat-Meldung · macOS-Job ohne Runner, neuer Lauf über den Folge-Commit
 - Idee: wie am 24. und 26.12. den Folge-Commit mit dem CI-Link pushen, der einen eigenen Lauf auslöst
 - Kill-Kriterium: auch der neue Lauf bekommt für macOS keinen Runner
