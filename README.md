@@ -8,6 +8,7 @@ Ein Projekt von The Digioneer und der digitalworld Academy. Inspiriert von [Proj
 
 | Ordner | Was |
 |---|---|
+| [`docs/UEBERSICHT.md`](docs/UEBERSICHT.md) | **Projektübersicht mit allen Links:** GitHub, Vercel, Hetzner, Ghost, Supabase, alle Dokumente, Ordner, Workflows und Pakete |
 | [`docs/KONZEPT.md`](docs/KONZEPT.md) | Konzept: Architektur, Offline-Installer, Update-Abo, Inhalte und Lizenzen, Frei/Pro, Fahrplan |
 | [`docs/PAKETFORMAT.md`](docs/PAKETFORMAT.md) | Paketformat: signierte Manifeste, Katalog, Delta-Updates, Schlüssel |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Änderungen je App-Version |
